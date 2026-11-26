@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Paris in May 🦄 Savings Quest</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Friendly Rounded Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'Nunito', 'system-ui', 'sans-serif'],
+            sans: ['Nunito', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            violetMain: '#7C3AED',
+            violetLight: '#8B5CF6',
+            violetSoft: '#F3E8FF',
+            violetDark: '#5B21B6',
+            sunny: '#FACC15',
+            sunnyDark: '#CA8A04',
+            mint: '#10B981',
+            mintDark: '#047857',
+            coral: '#FB7185',
+            coralDark: '#E11D48',
+            cream: '#FFFDF9',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Game-Like Tactile & Animation Styles */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #EDE9FE;
+      background-image: radial-gradient(#DDD6FE 2px, transparent 2px);
+      background-size: 24px 24px;
+      font-family: 'Nunito', system-ui, sans-serif;
+      color: #1E1B4B;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Chunky 3D Game Buttons */
+    .btn-chunky {
+      transition: transform 0.08s ease, box-shadow 0.08s ease, border-bottom-width 0.08s ease;
+      border-bottom-width: 6px;
+      user-select: none;
+    }
+    .btn-chunky:active:not(:disabled) {
+      transform: translateY(4px);
+      border-bottom-width: 2px;
+    }
+
+    .btn-chunky-sm {
+      transition: transform 0.08s ease, border-bottom-width 0.08s ease;
+      border-bottom-width: 4px;
+      user-select: none;
+    }
+    .btn-chunky-sm:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    /* Card tactile border */
+    .card-chunky {
+      border: 3px solid #E9D5FF;
+      border-bottom-width: 6px;
+      box-shadow: 0 8px 20px -6px rgba(124, 58, 237, 0.14);
+    }
+
+    /* Unicorn Bounce & Wiggle */
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(3deg); }
+    }
+    .mascot-float {
+      animation: floaty 3s ease-in-out infinite;
+    }
+
+    @keyframes mascotCelebrate {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.25) rotate(-12deg); }
+      50% { transform: scale(1.3) rotate(12deg); }
+      75% { transform: scale(1.15) rotate(-6deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .mascot-cheer {
+      animation: mascotCelebrate 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Badge Pop Animation */
+    @keyframes badgeUnlock {
+      0% { transform: scale(0.7); }
+      50% { transform: scale(1.18) rotate(5deg); }
+      75% { transform: scale(0.95) rotate(-3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .badge-pop {
+      animation: badgeUnlock 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Progress Ring Smooth Stroke */
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* Bottom Sheet Transition */
+    .sheet-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .sheet-panel {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Hide scrollbar for horizontal chips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center items-start sm:py-6">
+
+  <!-- Full-Screen Confetti Overlay Canvas -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Main Mobile App Container (~440px max width) -->
+  <main class="w-full max-w-[440px] min-h-screen sm:min-h-0 sm:rounded-[36px] bg-cream sm:border-4 sm:border-violet-300 sm:shadow-2xl overflow-hidden flex flex-col relative pb-8">
+
+    <!-- Top Vibrant Violet Header -->
+    <header class="bg-gradient-to-br from-violetMain via-violetLight to-purple-600 text-white pt-5 pb-12 px-5 rounded-b-[32px] shadow-md relative">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-extrabold tracking-wide uppercase flex items-center gap-1.5">
+            <span>🇫🇷</span> Goal Quest
+          </span>
+        </div>
+
+        <!-- Header Controls: Sound Toggle & Settings -->
+        <div class="flex items-center gap-2">
+          <button id="sound-toggle-btn" aria-label="Toggle Sound" class="btn-chunky-sm bg-white/20 hover:bg-white/30 border-violet-900/40 text-white w-10 h-10 rounded-2xl flex items-center justify-center text-lg">
+            🔊
+          </button>
+          <button id="settings-btn" aria-label="Goal Settings" class="btn-chunky-sm bg-white/20 hover:bg-white/30 border-violet-900/40 text-white w-10 h-10 rounded-2xl flex items-center justify-center text-lg">
+            ⚙️
+          </button>
+        </div>
+      </div>
+
+      <!-- Goal Title & Target -->
+      <div class="mt-3">
+        <h1 id="display-goal-title" class="font-display text-3xl font-bold tracking-tight text-white drop-shadow-sm flex items-center gap-2">
+          Paris in May 🗼
+        </h1>
+        <p class="text-violet-100 font-bold text-sm mt-0.5 flex items-center gap-1.5">
+          <span>Target:</span>
+          <span id="display-target-amount" class="bg-sunny text-violet-950 px-2.5 py-0.5 rounded-full font-extrabold text-xs shadow-sm">
+            HK$80,000
+          </span>
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Content Body (Overlapping Header Slightly) -->
+    <div class="px-4 -mt-8 flex-1 flex flex-col gap-4">
+
+      <!-- Unicorn Mascot Cheer Card -->
+      <section class="bg-white rounded-3xl p-3.5 card-chunky flex items-center gap-3.5 relative">
+        <button id="unicorn-avatar" title="Tap me for encouragement!" class="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-violet-100 to-fuchsia-100 border-2 border-violet-200 flex items-center justify-center text-4xl shadow-inner cursor-pointer active:scale-95 transition-transform">
+          <span id="unicorn-emoji" class="mascot-float inline-block select-none">🦄</span>
+        </button>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-1.5 mb-0.5">
+            <span class="text-[11px] font-black uppercase tracking-wider text-violetMain bg-violetSoft px-2 py-0.5 rounded-full">
+              Sparkle the Unicorn
+            </span>
+          </div>
+          <p id="mascot-message" class="text-sm font-extrabold text-slate-800 leading-snug">
+            Bonjour! Ready to save for warm croissants and Eiffel Tower views? ✨
+          </p>
+        </div>
+      </section>
+
+      <!-- Big Progress Ring Card -->
+      <section class="bg-white rounded-3xl p-5 card-chunky flex flex-col items-center relative">
+        <!-- Percentage Pill -->
+        <div class="w-full flex justify-between items-center mb-1">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Your Progress</span>
+          <span id="progress-percent-badge" class="bg-violetSoft text-violetMain font-display font-bold text-sm px-3 py-1 rounded-full">
+            0% Funded
+          </span>
+        </div>
+
+        <!-- SVG Circular Progress Ring -->
+        <div class="relative w-56 h-56 my-1 flex items-center justify-center">
+          <svg class="w-full h-full" viewBox="0 0 220 220">
+            <defs>
+              <linearGradient id="violetRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8B5CF6" />
+                <stop offset="55%" stop-color="#7C3AED" />
+                <stop offset="100%" stop-color="#EC4899" />
+              </linearGradient>
+            </defs>
+            <!-- Background Track -->
+            <circle
+              cx="110"
+              cy="110"
+              r="90"
+              fill="none"
+              stroke="#F3E8FF"
+              stroke-width="20"
+            />
+            <!-- Animated Progress Arc -->
+            <circle
+              id="progress-ring-circle"
+              class="progress-ring-circle"
+              cx="110"
+              cy="110"
+              r="90"
+              fill="none"
+              stroke="url(#violetRingGrad)"
+              stroke-width="20"
+              stroke-linecap="round"
+              stroke-dasharray="565.48"
+              stroke-dashoffset="565.48"
+            />
+          </svg>
+
+          <!-- Center Readout inside Ring -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-violet-400">Saved So Far</span>
+            <div id="display-current-balance" class="font-display text-3xl font-bold text-slate-900 tracking-tight leading-tight mt-0.5">
+              HK$0
+            </div>
+            <div id="display-target-sub" class="text-xs font-bold text-slate-400 mt-0.5">
+              of HK$80,000
+            </div>
+          </div>
+        </div>
+
+        <!-- Remaining & Milestones Summary Pill -->
+        <div class="w-full bg-violet-50/80 rounded-2xl px-4 py-2.5 mt-1 flex items-center justify-between text-xs font-extrabold">
+          <span class="text-slate-600">Still to go:</span>
+          <span id="display-remaining" class="text-violetMain font-display text-sm">HK$80,000</span>
+        </div>
+
+        <!-- Primary Action Buttons: + Add Savings & - Money Out -->
+        <div class="w-full grid grid-cols-5 gap-3 mt-4">
+          <button id="open-add-btn" class="col-span-3 btn-chunky bg-mint hover:bg-emerald-500 border-mintDark text-white font-display font-bold text-lg py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 shadow-md">
+            <span class="text-xl leading-none">+</span>
+            <span>Add Savings</span>
+          </button>
+
+          <button id="open-spend-btn" class="col-span-2 btn-chunky bg-coral hover:bg-rose-400 border-coralDark text-white font-display font-bold text-base py-3.5 px-3 rounded-2xl flex items-center justify-center gap-1.5 shadow-md">
+            <span class="text-lg leading-none">−</span>
+            <span>Money Out</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Milestone Badges (25%, 50%, 75%, 100%) -->
+      <section class="bg-white rounded-3xl p-4 card-chunky">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-display text-lg font-bold text-slate-800 flex items-center gap-1.5">
+            <span>🏆</span> Paris Badges
+          </h2>
+          <span id="badge-count-label" class="text-xs font-extrabold text-violetMain bg-violetSoft px-2.5 py-1 rounded-full">
+            0 / 4 Unlocked
+          </span>
+        </div>
+
+        <div id="badges-grid" class="grid grid-cols-2 gap-2.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- Simple Budget: Money In vs Money Out & Activity Feed -->
+      <section class="bg-white rounded-3xl p-4 card-chunky">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-display text-lg font-bold text-slate-800 flex items-center gap-1.5">
+            <span>📒</span> Simple Budget
+          </h2>
+          <span class="text-xs font-bold text-slate-400">Saved on device</span>
+        </div>
+
+        <!-- Money In / Money Out Summary Cards -->
+        <div class="grid grid-cols-2 gap-2.5 mb-4">
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 flex items-center gap-1">
+              <span>⬇️</span> Money In
+            </div>
+            <div id="summary-money-in" class="font-display text-lg font-bold text-emerald-800 mt-0.5">
+              HK$0
+            </div>
+          </div>
+
+          <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-3">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 flex items-center gap-1">
+              <span>⬆️</span> Money Out
+            </div>
+            <div id="summary-money-out" class="font-display text-lg font-bold text-rose-800 mt-0.5">
+              HK$0
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Transactions Feed -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Recent Activity</h3>
+            <span id="tx-count-label" class="text-xs font-bold text-slate-400">0 entries</span>
+          </div>
+
+          <div id="transactions-list" class="flex flex-col gap-2 max-h-64 overflow-y-auto pr-0.5">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer Privacy Note -->
+      <footer class="text-center text-xs font-bold text-violet-900/50 py-2 px-4">
+        🔒 100% private on your phone • No login • No AI
+      </footer>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- BOTTOM SHEET MODAL: ADD SAVINGS / MONEY OUT               -->
+    <!-- ========================================================= -->
+    <div id="tx-modal" class="fixed inset-0 z-40 hidden items-end justify-center">
+      <!-- Backdrop -->
+      <div id="tx-modal-backdrop" class="sheet-backdrop fixed inset-0 bg-violet-950/50 backdrop-blur-xs opacity-0"></div>
+
+      <!-- Bottom Drawer Panel -->
+      <div id="tx-modal-panel" class="sheet-panel relative w-full max-w-[440px] bg-white rounded-t-[32px] p-5 pb-8 shadow-2xl border-t-4 border-violet-300 translate-y-full z-10">
+        <!-- Drag Handle & Close -->
+        <div class="flex items-center justify-between mb-3">
+          <div class="w-10"></div>
+          <div class="w-12 h-1.5 bg-slate-200 rounded-full"></div>
+          <button id="close-tx-modal" class="w-9 h-9 rounded-full bg-slate-100 text-slate-500 font-bold flex items-center justify-center hover:bg-slate-200">
+            ✕
+          </button>
+        </div>
+
+        <!-- Mode Switcher Tabs -->
+        <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-2xl mb-4">
+          <button id="tab-in" type="button" class="py-2 rounded-xl font-display font-bold text-sm transition-all bg-mint text-white shadow-sm">
+            + Add Savings
+          </button>
+          <button id="tab-out" type="button" class="py-2 rounded-xl font-display font-bold text-sm transition-all text-slate-600">
+            − Money Out
+          </button>
+        </div>
+
+        <form id="tx-form" class="flex flex-col gap-3.5">
+          <!-- Amount Input -->
+          <div>
+            <label for="tx-amount" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">
+              Amount (HK$)
+            </label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 font-display font-bold text-xl text-slate-400">
+                HK$
+              </span>
+              <input
+                id="tx-amount"
+                type="number"
+                inputmode="decimal"
+                min="1"
+                step="any"
+                placeholder="500"
+                required
+                class="w-full pl-16 pr-4 py-3.5 bg-violet-50/60 border-3 border-violet-200 focus:border-violetMain focus:bg-white rounded-2xl font-display font-bold text-2xl text-slate-900 outline-none transition-colors"
+              />
+            </div>
+          </div>
+
+          <!-- Quick Preset Chips -->
+          <div>
+            <span class="block text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">
+              Quick Tap Amounts
+            </span>
+            <div id="quick-chips" class="grid grid-cols-4 gap-2">
+              <button type="button" data-amt="100" class="quick-chip btn-chunky-sm bg-violetSoft hover:bg-violet-200 border-violet-300 text-violetDark font-display font-bold text-sm py-2 rounded-xl">
+                +100
+              </button>
+              <button type="button" data-amt="500" class="quick-chip btn-chunky-sm bg-violetSoft hover:bg-violet-200 border-violet-300 text-violetDark font-display font-bold text-sm py-2 rounded-xl">
+                +500
+              </button>
+              <button type="button" data-amt="1000" class="quick-chip btn-chunky-sm bg-violetSoft hover:bg-violet-200 border-violet-300 text-violetDark font-display font-bold text-sm py-2 rounded-xl">
+                +1,000
+              </button>
+              <button type="button" data-amt="5000" class="quick-chip btn-chunky-sm bg-violetSoft hover:bg-violet-200 border-violet-300 text-violetDark font-display font-bold text-sm py-2 rounded-xl">
+                +5,000
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional Note + Category Presets -->
+          <div>
+            <label for="tx-note" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">
+              What's this for? (Optional)
+            </label>
+            <input
+              id="tx-note"
+              type="text"
+              maxlength="40"
+              placeholder="e.g. Payday, Skipped bubble tea..."
+              class="w-full px-4 py-2.5 bg-slate-50 border-2 border-slate-200 focus:border-violetMain focus:bg-white rounded-2xl font-bold text-sm text-slate-800 outline-none"
+            />
+            <!-- Quick Note Tags -->
+            <div id="note-presets" class="flex gap-1.5 overflow-x-auto no-scrollbar mt-2 pb-1">
+              <!-- Populated dynamically depending on Money In or Money Out -->
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button id="tx-submit-btn" type="submit" class="mt-1 btn-chunky bg-mint hover:bg-emerald-500 border-mintDark text-white font-display font-bold text-lg py-3.5 rounded-2xl shadow-lg w-full">
+            Save to Paris Fund! 🦄
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SETTINGS / EDIT GOAL / RESET MODAL                        -->
+    <!-- ========================================================= -->
+    <div id="settings-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4">
+      <div id="settings-backdrop" class="fixed inset-0 bg-violet-950/50 backdrop-blur-xs"></div>
+      <div class="relative w-full max-w-[390px] bg-white rounded-3xl p-5 shadow-2xl border-4 border-violet-200 z-10">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display text-xl font-bold text-slate-800">Goal Settings ⚙️</h3>
+          <button id="close-settings-btn" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold flex items-center justify-center">
+            ✕
+          </button>
+        </div>
+
+        <form id="settings-form" class="flex flex-col gap-3">
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Goal Name</label>
+            <input id="setting-goal-name" type="text" maxlength="32" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 font-bold text-slate-800 focus:border-violetMain outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Target Amount (HK$)</label>
+            <input id="setting-goal-target" type="number" min="100" step="100" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 font-display font-bold text-slate-800 focus:border-violetMain outline-none" />
+          </div>
+          <button type="submit" class="btn-chunky-sm bg-violetMain border-violetDark text-white font-display font-bold py-3 rounded-xl mt-1">
+            Update Goal
+          </button>
+        </form>
+
+        <hr class="my-4 border-slate-100" />
+
+        <!-- Two-step Safe Reset (No browser confirm() used) -->
+        <div class="flex flex-col gap-2">
+          <p class="text-xs font-bold text-slate-400">Want a fresh start? This clears all saved entries on this phone.</p>
+          <button id="reset-trigger-btn" type="button" class="btn-chunky-sm bg-rose-50 hover:bg-rose-100 border-rose-200 text-rose-600 font-bold text-sm py-2.5 rounded-xl">
+            Reset All Progress
+          </button>
+          <div id="reset-confirm-box" class="hidden bg-rose-50 border-2 border-rose-300 rounded-2xl p-3 text-center">
+            <p class="text-xs font-extrabold text-rose-800 mb-2">Are you sure? Everything will reset to HK$0.</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="reset-cancel-btn" type="button" class="py-2 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-slate-600">
+                Keep Data
+              </button>
+              <button id="reset-confirm-btn" type="button" class="py-2 rounded-xl bg-coralDark text-white text-xs font-extrabold">
+                Yes, Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TOAST / MILESTONE CELEBRATION BANNER                      -->
+    <!-- ========================================================= -->
+    <div id="toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-6 w-[90%] max-w-[400px]">
+      <div class="bg-violetDark text-white border-2 border-sunny px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3">
+        <span id="toast-icon" class="text-2xl">🎉</span>
+        <div class="flex-1">
+          <div id="toast-title" class="font-display font-bold text-sm text-sunny">Milestone Unlocked!</div>
+          <div id="toast-body" class="text-xs font-bold text-white/95">You reached 25% of your Paris goal!</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    /**
+     * PARIS IN MAY - PLAYFUL SAVINGS QUEST
+     * 100% Client-side, offline-first, localStorage persistence, Web Audio synthesizer, and Canvas confetti.
+     */
+
+    // ==========================================
+    // 1. STATE & CONSTANTS
+    // ==========================================
+    const STORAGE_KEY = 'paris_in_may_savings_quest_v1';
+
+    const MILESTONES = [
+      { id: 'm25', pct: 25, title: 'Baguette Starter', icon: '🥖', desc: '25% Saved!' },
+      { id: 'm50', pct: 50, title: 'Halfway to the Louvre', icon: '🖼️', desc: '50% Saved!' },
+      { id: 'm75', pct: 75, title: 'Eiffel Sparkle', icon: '✨', desc: '75% Saved!' },
+      { id: 'm100', pct: 100, title: 'Bonjour Paris!', icon: '🗼', desc: '100% Goal Hit!' }
+    ];
+
+    const NOTE_PRESETS_IN = [
+      '💸 Payday boost',
+      '🧋 Skipped bubble tea',
+      '🍱 Packed lunch',
+      '🎁 Bonus / Gift',
+      '🚕 Walked instead'
+    ];
+
+    const NOTE_PRESETS_OUT = [
+      '🛍️ Shopping',
+      '🍜 Eating out',
+      '☕ Coffee treat',
+      '🎟️ Weekend fun',
+      '🧾 Unexpected bill'
+    ];
+
+    const MASCOT_QUOTES = {
+      start: [
+        "Bonjour! Ready to save for warm croissants and Eiffel Tower views? ✨",
+        "Every dollar brings us closer to a picnic under the Eiffel Tower! 🥐",
+        "Tap '+ Add Savings' to start your magical Paris adventure! 🦄"
+      ],
+      save: [
+        "Magnifique!! Your Paris fund just grew! 🥐✨",
+        "Ooh la la! Keep going, the Seine is calling! 🌊💜",
+        "Superstar saver! That's more macarons in May! 🍬",
+        "Woohoo! Sparkle is doing a happy gallop for you! 🦄🎉",
+        "Tres bien! You're making this look effortless! 🌟"
+      ],
+      spend: [
+        "No worries! Balance is healthy—we'll bounce right back! 💜",
+        "A tiny detour on the road to Paris. You've still got this! 🌷",
+        "Logged! Tomorrow is a fresh day to stack more savings! ✨"
+      ],
+      milestone: [
+        "INCROYABLE!! You unlocked a brand new Paris badge! 🏆🦄",
+        "C'est fantastique! Look how far you've come! 🎆"
+      ],
+      complete: [
+        "FÉLICITATIONS!! 100% REACHED! Pack your bags for PARIS! 🗼🥂🦄"
+      ],
+      tap: [
+        "Believe in yourself—Paris in May is going to be magical! ✨",
+        "Fun fact: Croissants taste 10x better when paid for with zero stress! 🥐",
+        "You're doing amazing! Keep feeding the violet ring! 💜"
+      ]
+    };
+
+    // Default initial state
+    let appState = {
+      goalName: 'Paris in May 🗼',
+      targetAmount: 80000,
+      soundEnabled: true,
+      transactions: [], // { id, type: 'in' | 'out', amount, note, date }
+      unlockedBadges: [] // ['m25', ...]
+    };
+
+    let currentModalType = 'in'; // 'in' or 'out'
+
+    // ==========================================
+    // 2. LOCAL STORAGE PERSISTENCE
+    // ==========================================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed,
+            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+            unlockedBadges: Array.isArray(parsed.unlockedBadges) ? parsed.unlockedBadges : []
+          };
+        }
+      } catch (err) {
+        console.warn('Could not load saved state:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn('Could not save state:', err);
+      }
+    }
+
+    // ==========================================
+    // 3. WEB AUDIO API HAPPY SOUND SYNTHESIZER
+    // ==========================================
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playHappyChime(isBigCelebration = false) {
+      if (!appState.soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        // Cheerful major arpeggio notes (C5, E5, G5, C6, E6)
+        const notes = isBigCelebration
+          ? [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98]
+          : [523.25, 659.25, 783.99, 1046.50];
+
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.075);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.075);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.075 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.075 + 0.35);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now + idx * 0.075);
+          osc.stop(now + idx * 0.075 + 0.36);
+        });
+      } catch (e) {
+        // Ignore audio errors on restricted browsers
+      }
+    }
+
+    function playSoftPop() {
+      if (!appState.soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(260, now + 0.12);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.14);
+      } catch (e) {}
+    }
+
+    // ==========================================
+    // 4. CONFETTI PARTICLE ENGINE
+    // ==========================================
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let particles = [];
+    let confettiAnimId = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function launchConfetti(burstCount = 75) {
+      const colors = ['#7C3AED', '#FACC15', '#10B981', '#FB7185', '#38BDF8', '#F472B6'];
+      const originX = window.innerWidth / 2;
+      const originY = window.innerHeight * 0.45;
+
+      for (let i = 0; i < burstCount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 5 + Math.random() * 11;
+        particles.push({
+          x: originX + (Math.random() - 0.5) * 80,
+          y: originY + (Math.random() - 0.5) * 40,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 5,
+          size: 7 + Math.random() * 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 14,
+          shape: Math.random() > 0.4 ? 'rect' : 'circle',
+          alpha: 1
+        });
+      }
+
+      if (!confettiAnimId) {
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.32; // Gravity
+        p.vx *= 0.98; // Air resistance
+        p.rotation += p.rotSpeed;
+        p.alpha -= 0.011;
+
+        if (p.alpha <= 0 || p.y > confettiCanvas.height + 30) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, p.alpha);
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rotation * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+
+        if (p.shape === 'rect') {
+          cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        } else {
+          cCtx.beginPath();
+          cCtx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+        cCtx.restore();
+      }
+
+      if (particles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    // ==========================================
+    // 5. FORMATTING & CALCULATIONS
+    // ==========================================
+    function formatHKD(num) {
+      const rounded = Math.round(num * 100) / 100;
+      return 'HK$' + rounded.toLocaleString('en-HK', {
+        minimumFractionDigits: rounded % 1 === 0 ? 0 : 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function computeTotals() {
+      let moneyIn = 0;
+      let moneyOut = 0;
+
+      appState.transactions.forEach(tx => {
+        if (tx.type === 'in') moneyIn += Number(tx.amount) || 0;
+        if (tx.type === 'out') moneyOut += Number(tx.amount) || 0;
+      });
+
+      const netSaved = Math.max(0, moneyIn - moneyOut);
+      const rawPct = appState.targetAmount > 0 ? (netSaved / appState.targetAmount) * 100 : 0;
+      const clampedPct = Math.min(100, Math.max(0, rawPct));
+      const remaining = Math.max(0, appState.targetAmount - netSaved);
+
+      return { moneyIn, moneyOut, netSaved, rawPct, clampedPct, remaining };
+    }
+
+    // ==========================================
+    // 6. MASCOT & TOAST INTERACTIONS
+    // ==========================================
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function updateMascot(category, customText = null) {
+      const msgEl = document.getElementById('mascot-message');
+      const emojiEl = document.getElementById('unicorn-emoji');
+
+      msgEl.textContent = customText || pickRandom(MASCOT_QUOTES[category] || MASCOT_QUOTES.start);
+
+      // Trigger bounce animation
+      emojiEl.classList.remove('mascot-cheer');
+      void emojiEl.offsetWidth; // Force reflow
+      emojiEl.classList.add('mascot-cheer');
+    }
+
+    let toastTimeout = null;
+    function showToast(icon, title, body) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-body').textContent = body;
+
+      banner.classList.remove('opacity-0', '-translate-y-6');
+      banner.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.remove('opacity-100', 'translate-y-0');
+        banner.classList.add('opacity-0', '-translate-y-6');
+      }, 3400);
+    }
+
+    // ==========================================
+    // 7. RENDER UI
+    // ==========================================
+    function renderApp(newlyUnlockedIds = []) {
+      const { moneyIn, moneyOut, netSaved, rawPct, clampedPct, remaining } = computeTotals();
+
+      // Header & Sound Icon
+      document.getElementById('display-goal-title').textContent = appState.goalName;
+      document.getElementById('display-target-amount').textContent = formatHKD(appState.targetAmount);
+      document.getElementById('sound-toggle-btn').textContent = appState.soundEnabled ? '🔊' : '🔇';
+
+      // Progress Ring Math (r = 90 -> circumference = 2 * PI * 90 = 565.486)
+      const circumference = 565.48;
+      const offset = circumference - (clampedPct / 100) * circumference;
+      const ringCircle = document.getElementById('progress-ring-circle');
+      ringCircle.style.strokeDashoffset = offset;
+
+      // Center & Summary Numbers
+      const displayPct = rawPct >= 100 ? Math.floor(rawPct) : Math.round(rawPct * 10) / 10;
+      document.getElementById('progress-percent-badge').textContent = `${displayPct}% Funded`;
+      document.getElementById('display-current-balance').textContent = formatHKD(netSaved);
+      document.getElementById('display-target-sub').textContent = `of ${formatHKD(appState.targetAmount)}`;
+      document.getElementById('display-remaining').textContent = remaining === 0 ? 'Goal Reached! 🎉' : formatHKD(remaining);
+
+      // Budget Summary
+      document.getElementById('summary-money-in').textContent = formatHKD(moneyIn);
+      document.getElementById('summary-money-out').textContent = formatHKD(moneyOut);
+
+      // Render Badges
+      renderBadges(rawPct, newlyUnlockedIds);
+
+      // Render Transactions
+      renderTransactions();
+    }
+
+    function renderBadges(currentPct, newlyUnlockedIds) {
+      const grid = document.getElementById('badges-grid');
+      grid.innerHTML = '';
+
+      let unlockedCount = 0;
+
+      MILESTONES.forEach(m => {
+        const isUnlocked = currentPct >= m.pct;
+        if (isUnlocked) unlockedCount++;
+
+        const targetHKD = Math.round((m.pct / 100) * appState.targetAmount);
+        const isJustPopped = newlyUnlockedIds.includes(m.id);
+
+        const card = document.createElement('div');
+        card.className = isUnlocked
+          ? `rounded-2xl p-3 border-2 border-violet-300 bg-gradient-to-br from-violet-50 via-purple-50 to-amber-50 flex items-center gap-2.5 shadow-xs ${isJustPopped ? 'badge-pop ring-4 ring-sunny' : ''}`
+          : 'rounded-2xl p-3 border-2 border-slate-200 bg-slate-50/80 flex items-center gap-2.5 opacity-65 grayscale';
+
+        card.innerHTML = `
+          <div class="w-11 h-11 shrink-0 rounded-xl ${isUnlocked ? 'bg-white shadow-xs border border-violet-200' : 'bg-slate-200/70'} flex items-center justify-center text-2xl relative">
+            <span>${m.icon}</span>
+            ${!isUnlocked ? '<span class="absolute -bottom-1 -right-1 text-xs bg-slate-600 text-white rounded-full w-4 h-4 flex items-center justify-center">🔒</span>' : ''}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-black uppercase ${isUnlocked ? 'text-violetMain' : 'text-slate-500'}">${m.pct}%</span>
+              <span class="text-[10px] font-bold text-slate-400">${formatHKD(targetHKD)}</span>
+            </div>
+            <div class="font-display font-bold text-xs text-slate-800 truncate leading-tight mt-0.5">
+              ${m.title}
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById('badge-count-label').textContent = `${unlockedCount} / 4 Unlocked`;
+    }
+
+    function renderTransactions() {
+      const list = document.getElementById('transactions-list');
+      const countLabel = document.getElementById('tx-count-label');
+      const txs = appState.transactions;
+
+      countLabel.textContent = `${txs.length} ${txs.length === 1 ? 'entry' : 'entries'}`;
+
+      if (txs.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-6 px-3 bg-violet-50/50 rounded-2xl border-2 border-dashed border-violet-200">
+            <div class="text-2xl mb-1">🥐</div>
+            <p class="text-xs font-extrabold text-violet-900/70">No entries yet!</p>
+            <p class="text-[11px] font-bold text-slate-400 mt-0.5">Tap "+ Add Savings" above to drop your first coins in.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = '';
+      // Show newest first
+      const sorted = [...txs].reverse();
+
+      sorted.forEach(tx => {
+        const isIn = tx.type === 'in';
+        const dateObj = new Date(tx.date);
+        const dateStr = dateObj.toLocaleDateString('en-HK', { month: 'short', day: 'numeric' });
+
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2.5 bg-slate-50 hover:bg-violet-50/40 border border-slate-200/80 rounded-2xl px-3 py-2.5 transition-colors';
+
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 shrink-0 rounded-xl ${isIn ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'} font-display font-bold flex items-center justify-center text-base">
+              ${isIn ? '+' : '−'}
+            </div>
+            <div class="min-w-0">
+              <div class="font-extrabold text-sm text-slate-800 truncate">
+                ${escapeHTML(tx.note || (isIn ? 'Paris Savings' : 'Money Out'))}
+              </div>
+              <div class="text-[11px] font-bold text-slate-400">${dateStr}</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-display font-bold text-sm ${isIn ? 'text-emerald-600' : 'text-rose-600'}">
+              ${isIn ? '+' : '−'}${formatHKD(tx.amount)}
+            </span>
+            <button data-delete-id="${tx.id}" title="Remove entry" class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-400 hover:text-rose-600 hover:border-rose-300 text-xs font-bold flex items-center justify-center transition-colors">
+              ✕
+            </button>
+          </div>
+        `;
+
+        list.appendChild(row);
+      });
+
+      // Attach delete listeners
+      list.querySelectorAll('[data-delete-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-delete-id');
+          deleteTransaction(id);
+        });
+      });
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==========================================
+    // 8. CORE ACTIONS (ADD, SPEND, DELETE)
+    // ==========================================
+    function addTransaction(type, amount, note) {
+      const cleanAmount = Math.round(Number(amount) * 100) / 100;
+      if (!cleanAmount || cleanAmount <= 0) return;
+
+      const beforeTotals = computeTotals();
+
+      const tx = {
+        id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        type,
+        amount: cleanAmount,
+        note: note.trim(),
+        date: new Date().toISOString()
+      };
+
+      appState.transactions.push(tx);
+
+      const afterTotals = computeTotals();
+
+      // Check newly unlocked milestones
+      const newlyUnlocked = [];
+      MILESTONES.forEach(m => {
+        if (afterTotals.rawPct >= m.pct && !appState.unlockedBadges.includes(m.id)) {
+          appState.unlockedBadges.push(m.id);
+          newlyUnlocked.push(m);
+        }
+      });
+
+      // Sync unlockedBadges if net savings dropped below threshold (allows re-celebrating if desired or keeps accurate)
+      appState.unlockedBadges = MILESTONES
+        .filter(m => afterTotals.rawPct >= m.pct)
+        .map(m => m.id);
+
+      saveState();
+      renderApp(newlyUnlocked.map(m => m.id));
+
+      // Feedback, Sound, Confetti & Mascot Reaction
+      if (type === 'in') {
+        if (afterTotals.rawPct >= 100 && beforeTotals.rawPct < 100) {
+          playHappyChime(true);
+          launchConfetti(160);
+          updateMascot('complete');
+          showToast('🗼', 'BONJOUR PARIS! 100%!', 'You hit your entire HK$80,000 goal!');
+        } else if (newlyUnlocked.length > 0) {
+          const topBadge = newlyUnlocked[newlyUnlocked.length - 1];
+          playHappyChime(true);
+          launchConfetti(125);
+          updateMascot('milestone');
+          showToast(topBadge.icon, `Badge Unlocked: ${topBadge.title}!`, `You reached ${topBadge.pct}% of your Paris goal!`);
+        } else {
+          playHappyChime(false);
+          launchConfetti(65);
+          updateMascot('save');
+        }
+      } else {
+        playSoftPop();
+        updateMascot('spend');
+      }
+    }
+
+    function deleteTransaction(id) {
+      appState.transactions = appState.transactions.filter(t => t.id !== id);
+      const { rawPct } = computeTotals();
+      appState.unlockedBadges = MILESTONES.filter(m => rawPct >= m.pct).map(m => m.id);
+      saveState();
+      playSoftPop();
+      renderApp();
+    }
+
+    // ==========================================
+    // 9. MODAL & UI CONTROLS
+    // ==========================================
+    const txModal = document.getElementById('tx-modal');
+    const txBackdrop = document.getElementById('tx-modal-backdrop');
+    const txPanel = document.getElementById('tx-modal-panel');
+    const txAmountInput = document.getElementById('tx-amount');
+    const txNoteInput = document.getElementById('tx-note');
+
+    function setModalMode(type) {
+      currentModalType = type;
+      const tabIn = document.getElementById('tab-in');
+      const tabOut = document.getElementById('tab-out');
+      const submitBtn = document.getElementById('tx-submit-btn');
+      const chips = document.querySelectorAll('.quick-chip');
+      const notePresetsContainer = document.getElementById('note-presets');
+
+      if (type === 'in') {
+        tabIn.className = 'py-2 rounded-xl font-display font-bold text-sm transition-all bg-mint text-white shadow-sm';
+        tabOut.className = 'py-2 rounded-xl font-display font-bold text-sm transition-all text-slate-600';
+        submitBtn.className = 'mt-1 btn-chunky bg-mint hover:bg-emerald-500 border-mintDark text-white font-display font-bold text-lg py-3.5 rounded-2xl shadow-lg w-full';
+        submitBtn.textContent = 'Save to Paris Fund! 🦄';
+
+        chips.forEach(chip => {
+          const amt = Number(chip.getAttribute('data-amt'));
+          chip.textContent = `+${amt.toLocaleString()}`;
+          chip.className = 'quick-chip btn-chunky-sm bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-800 font-display font-bold text-sm py-2 rounded-xl';
+        });
+
+        renderNotePresets(NOTE_PRESETS_IN);
+      } else {
+        tabOut.className = 'py-2 rounded-xl font-display font-bold text-sm transition-all bg-coral text-white shadow-sm';
+        tabIn.className = 'py-2 rounded-xl font-display font-bold text-sm transition-all text-slate-600';
+        submitBtn.className = 'mt-1 btn-chunky bg-coral hover:bg-rose-400 border-coralDark text-white font-display font-bold text-lg py-3.5 rounded-2xl shadow-lg w-full';
+        submitBtn.textContent = 'Record Money Out';
+
+        chips.forEach(chip => {
+          const amt = Number(chip.getAttribute('data-amt'));
+          chip.textContent = `−${amt.toLocaleString()}`;
+          chip.className = 'quick-chip btn-chunky-sm bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-800 font-display font-bold text-sm py-2 rounded-xl';
+        });
+
+        renderNotePresets(NOTE_PRESETS_OUT);
+      }
+    }
+
+    function renderNotePresets(presets) {
+      const container = document.getElementById('note-presets');
+      container.innerHTML = '';
+      presets.forEach(label => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'shrink-0 px-3 py-1 rounded-full bg-violet-50 hover:bg-violet-100 border border-violet-200 text-xs font-extrabold text-violetDark transition-colors';
+        btn.textContent = label;
+        btn.addEventListener('click', () => {
+          txNoteInput.value = label;
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function openTxModal(type = 'in') {
+      setModalMode(type);
+      txAmountInput.value = '';
+      txNoteInput.value = '';
+
+      txModal.classList.remove('hidden');
+      txModal.classList.add('flex');
+
+      requestAnimationFrame(() => {
+        txBackdrop.classList.remove('opacity-0');
+        txBackdrop.classList.add('opacity-100');
+        txPanel.classList.remove('translate-y-full');
+        txPanel.classList.add('translate-y-0');
+      });
+
+      setTimeout(() => txAmountInput.focus(), 250);
+    }
+
+    function closeTxModal() {
+      txBackdrop.classList.remove('opacity-100');
+      txBackdrop.classList.add('opacity-0');
+      txPanel.classList.remove('translate-y-0');
+      txPanel.classList.add('translate-y-full');
+
+      setTimeout(() => {
+        txModal.classList.add('hidden');
+        txModal.classList.remove('flex');
+      }, 280);
+    }
+
+    // Event Listeners for Transaction Modal
+    document.getElementById('open-add-btn').addEventListener('click', () => openTxModal('in'));
+    document.getElementById('open-spend-btn').addEventListener('click', () => openTxModal('out'));
+    document.getElementById('close-tx-modal').addEventListener('click', closeTxModal);
+    txBackdrop.addEventListener('click', closeTxModal);
+
+    document.getElementById('tab-in').addEventListener('click', () => setModalMode('in'));
+    document.getElementById('tab-out').addEventListener('click', () => setModalMode('out'));
+
+    document.querySelectorAll('.quick-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const addVal = Number(chip.getAttribute('data-amt'));
+        const currentVal = Number(txAmountInput.value) || 0;
+        txAmountInput.value = currentVal + addVal;
+        playSoftPop();
+      });
+    });
+
+    document.getElementById('tx-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const amt = parseFloat(txAmountInput.value);
+      if (!amt || amt <= 0) return;
+      const note = txNoteInput.value;
+      closeTxModal();
+      addTransaction(currentModalType, amt, note);
+    });
+
+    // Unicorn Avatar Tap Cheer
+    document.getElementById('unicorn-avatar').addEventListener('click', () => {
+      playHappyChime(false);
+      updateMascot('tap');
+    });
+
+    // Sound Toggle Button
+    document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+      appState.soundEnabled = !appState.soundEnabled;
+      saveState();
+      renderApp();
+      if (appState.soundEnabled) {
+        playHappyChime(false);
+        showToast('🔊', 'Sound On!', 'Happy chimes enabled.');
+      } else {
+        showToast('🔇', 'Muted', 'Sounds turned off.');
+      }
+    });
+
+    // Settings Modal Logic
+    const settingsModal = document.getElementById('settings-modal');
+    const resetTriggerBtn = document.getElementById('reset-trigger-btn');
+    const resetConfirmBox = document.getElementById('reset-confirm-box');
+
+    document.getElementById('settings-btn').addEventListener('click', () => {
+      document.getElementById('setting-goal-name').value = appState.goalName;
+      document.getElementById('setting-goal-target').value = appState.targetAmount;
+      resetConfirmBox.classList.add('hidden');
+      resetTriggerBtn.classList.remove('hidden');
+      settingsModal.classList.remove('hidden');
+      settingsModal.classList.add('flex');
+    });
+
+    function closeSettingsModal() {
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+    }
+
+    document.getElementById('close-settings-btn').addEventListener('click', closeSettingsModal);
+    document.getElementById('settings-backdrop').addEventListener('click', closeSettingsModal);
+
+    document.getElementById('settings-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newName = document.getElementById('setting-goal-name').value.trim();
+      const newTarget = parseFloat(document.getElementById('setting-goal-target').value);
+      if (newName && newTarget >= 100) {
+        appState.goalName = newName;
+        appState.targetAmount = newTarget;
+        const { rawPct } = computeTotals();
+        appState.unlockedBadges = MILESTONES.filter(m => rawPct >= m.pct).map(m => m.id);
+        saveState();
+        renderApp();
+        closeSettingsModal();
+        showToast('✨', 'Goal Updated!', `${newName} • ${formatHKD(newTarget)}`);
+      }
+    });
+
+    resetTriggerBtn.addEventListener('click', () => {
+      resetTriggerBtn.classList.add('hidden');
+      resetConfirmBox.classList.remove('hidden');
+    });
+
+    document.getElementById('reset-cancel-btn').addEventListener('click', () => {
+      resetConfirmBox.classList.add('hidden');
+      resetTriggerBtn.classList.remove('hidden');
+    });
+
+    document.getElementById('reset-confirm-btn').addEventListener('click', () => {
+      appState.goalName = 'Paris in May 🗼';
+      appState.targetAmount = 80000;
+      appState.transactions = [];
+      appState.unlockedBadges = [];
+      saveState();
+      renderApp();
+      closeSettingsModal();
+      updateMascot('start');
+      showToast('🦄', 'Fresh Start!', 'Your Paris savings quest is reset.');
+    });
+
+    // ==========================================
+    // 10. INITIALIZE ON LOAD
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderApp();
+      const { netSaved, rawPct } = computeTotals();
+      if (rawPct >= 100) {
+        updateMascot('complete');
+      } else if (netSaved > 0) {
+        updateMascot('save', `Welcome back! You've saved ${formatHKD(netSaved)} toward Paris! 🦄✨`);
+      } else {
+        updateMascot('start');
+      }
+    });
+  </script>
+</body>
+</html>
